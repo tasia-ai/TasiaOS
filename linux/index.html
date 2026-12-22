@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TasiaOS Linux · Desktop and development roadmap</title>
+<meta name="description" content="Explore TasiaX 0.2, DesktopX theme compatibility and the five stages of the TasiaOS Linux project.">
+<style>
+*{box-sizing:border-box}body{overflow-wrap:anywhere;margin:0;background:#0d1019;color:#f7f4ed;font:17px/1.58 system-ui,sans-serif}
+main,header,footer{width:min(1100px,90%);margin:auto}header,nav,footer,.rail{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+header,footer{padding:24px 0;font-size:15px}header b{font-size:21px;letter-spacing:-1px}b span,em,a:hover{color:#ffb57d}a{color:inherit;text-underline-offset:5px}nav a{text-decoration:none}
+section{padding:54px 0;border-top:1px solid #343747}
+.hero{padding:72px 0 52px;background:radial-gradient(ellipse at 75% 48%,#24253e,transparent 58%)}
+.rail{gap:7px;font:700 13px monospace;text-transform:uppercase;letter-spacing:1.6px;color:#ffbc85}
+.rail:before,.rail:after{content:"";height:15px;border-radius:20px;background:#ffb57d;width:54px}
+.rail:after{flex:1;background:linear-gradient(90deg,#ffb57d 0 55%,transparent 55% 56%,#f08285 56% 68%,transparent 68% 69%,#aea6ff 69%)}
+h1,h2,h3{line-height:1.1;letter-spacing:-.045em;margin:0}h1{font-size:clamp(54px,10vw,122px);margin:38px 0 16px}em{font-style:normal}h2{font-size:clamp(32px,5vw,52px);margin-bottom:28px}h3{font-size:24px}
+p,li,td,footer{color:#c6c8d8}p{max-width:70ch;margin:12px 0}.lead{font-size:clamp(19px,2.2vw,25px);max-width:53ch}
+.button{display:inline-block;background:#b9b3ff;color:#141526;padding:12px 24px;border-radius:30px;text-decoration:none;font-weight:700;margin:22px 0 0}.button:hover{background:#ffbc85;color:#111}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}.note{border-left:6px solid #ffb57d;padding:4px 0 4px 24px}
+small,.num{font:bold 14px monospace;color:#b9b3ff;letter-spacing:1px;text-transform:uppercase}small{display:block;margin-bottom:12px}
+article{display:grid;grid-template-columns:65px 1fr;gap:18px;border-top:1px solid #343747;padding:26px 0 16px}
+.num{background:#282a40;border-radius:30px 6px 6px 30px;text-align:center;padding:9px;height:36px}
+article:first-of-type .num{background:#ffb57d;color:#181827}
+article p{max-width:81ch}table{border-collapse:collapse;width:100%;margin:24px 0}td,th{padding:14px 8px;border-block:1px solid #343747;text-align:left;vertical-align:top}th{color:#c3bfff;width:32%}footer{border-top:1px solid #343747}code{color:#ffca9f}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:24px}nav{gap:16px}section,.hero{padding:36px 0}article{grid-template-columns:40px 1fr;gap:12px}body{font-size:16px}th,td{padding:10px 4px}h3{font-size:21px}}
+</style>
+<header id="top"><b>Tasia<span>OS</span> / Linux</b><nav><a href="#desktop">Desktop</a><a href="#plan">Roadmap</a><a href="#apps">Apps</a><a href="#migration">Migration</a></nav></header>
+<main>
+<section class="hero">
+<div class="rail">Project brief · Dec 2026</div>
+<h1>TasiaOS <em>Linux</em></h1>
+<p class="lead">Build a desktop where every object can do something. A radio controls music, a window shows the weather, and a classic DesktopX theme can come back to life on Linux.</p>
+<a class="button" href="#plan">Explore the five phases ↓</a>
+</section>
+<section id="desktop">
+<small>Current focus / Desktop only</small>
+<h2>TasiaX Desktop 0.2</h2>
+<div class="grid">
+<div><h3>What works today</h3>
+<p>The prototype runs on an existing Linux desktop. A Rust engine reads theme objects, while Python and GTK 3 provide the interface, application search and settings for scaling, frame rate and full screen.</p>
+<p>The experimental importer reads compatible <code>.dxtheme</code>, <code>.dxpack</code> and ZIP archives. It reports missing graphics and plug-ins.</p></div>
+<div class="note"><h3>How far have we tested?</h3>
+<p>One original WinCustomize theme, LCARS55, and three generated test packages. The LCARS tests covered navigation and animation. The other packages tested different layouts, group switching and missing artwork.</p>
+<p>Broader theme support, sound, Wayland and physical GPU behavior still need testing.</p></div>
+</div></section>
+<section id="plan"><small>Development roadmap</small><h2>From desktop to distribution</h2>
+<article><div class="num">01</div><div><small>In progress</small><h3>Build and test the desktop</h3>
+<p>Test more original WinCustomize themes. Map Windows shortcuts and plug-ins to native Linux actions, reproduce mouse states and sounds, and isolate imported scripts. The desktop itself should run without Wine.</p>
+<p>Build a visual editor for moving, resizing, rotating and grouping objects. Let users connect events, design docks and animated wallpapers, and share layouts as <code>.tasiax</code> files. Test scaling across multiple monitors.</p></div></article>
+<article><div class="num">02</div><div><small>Proposed foundation</small><h3>Integrate the Linux session</h3>
+<p>Evaluate Shanios, an Arch Linux base, with Wayland and Niri. Assess Noctalia for shell components and LAVA for editor ideas. Test drivers, networking, atomic updates and recovery before settling on the system stack.</p></div></article>
+<article><div class="num">03</div><div><h3>Boot a live ISO in a VM</h3><p>Build a reproducible image with TasiaX as the default desktop. Boot it in a virtual machine and check display scaling, input, networking and the graphical installer.</p></div></article>
+<article><div class="num">04</div><div><h3>Install into a virtual machine</h3><p>Install to a virtual disk. Reboot without the ISO, verify saved settings and application launches, then test upgrades, rollback and recovery.</p></div></article>
+<article><div class="num">05</div><div><h3>Rehearse Linux migration</h3><p>Convert existing Linux installations in disposable VMs. Compare files, permissions and running services before and after the move. Test interrupted migrations and restore from backup before trying physical hardware.</p></div></article>
+</section>
+<section id="apps"><small>Planned / TasiaLayer</small><h2>One launcher for different runtimes</h2>
+<p>TasiaLayer would identify the application, select a runtime and manage dependencies in an isolated environment. Compatibility will vary by application.</p>
+<table aria-label="Proposed application runtimes">
+<tr><th>Linux</th><td>Native packages, Flatpak and AppImage</td></tr>
+<tr><th>Windows apps</th><td>Wine and Bottles</td></tr>
+<tr><th>Windows games</th><td>Proton, DXVK and VKD3D</td></tr>
+<tr><th>Android</th><td>Waydroid</td></tr>
+<tr><th>macOS</th><td>Darling, experimental and limited</td></tr></table>
+</section>
+<section id="migration"><small>Final phase / TasiaOS Converter</small><h2>Keep your data when you switch</h2>
+<div class="grid"><div><h3>What moves with you</h3><p>The converter will inventory accounts, permissions, home folders, browser profiles, applications, Steam libraries, Wine prefixes, network settings, VPNs, SSH keys and virtual machines.</p>
+<p>Docker migration must cover Compose projects, images, containers, volumes, bind mounts, networks and secrets. Databases need consistent backups and restore tests.</p></div>
+<div class="note"><h3>When is it safe to switch?</h3><p>First review unsupported items and verify a recovery backup. After installation, compare the restored data and test services. If validation fails, restore the previous system.</p><p>Remove the old OS only after the checks pass and the user explicitly confirms the switch.</p></div></div></section>
+<section><small>Longer term</small><h2>Beyond the first release</h2><p>Ideas include TasiaCustomize for sharing themes, Tasia Store for applications, graphical recovery tools, an optional 3D assistant connected to Tasia Hub and a separate server edition.</p></section>
+</main><footer>TasiaOS Linux · Planning document<a href="#top">Back to top ↑</a></footer>
+</html>
